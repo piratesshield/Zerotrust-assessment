@@ -1,57 +1,103 @@
-Zero Trust Maturity Assessment Toolkit
-Overview
-This solution is a vendor-neutral, web-based toolkit for evaluating Zero Trust maturity across multiple security domains. It aligns with NIST SP 800-207, the CISA Zero Trust Maturity Model, and leading industry best practices, offering actionable insights, visual analytics, and a board-ready assessment report, while keeping all assessment data local to guarantee privacy.
+# 🔐 Zero Trust Maturity Assessment Toolkit  
 
-Features
-Comprehensive Coverage: Evaluate across 10 pillars: Identity, Device, Application, Data, Network, Visibility, Security Operations, Automation, Third-Party Risk, and Framework Alignment.
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Status](https://img.shields.io/badge/status-active-success.svg)
+![Zero Trust](https://img.shields.io/badge/Framework-Zero%20Trust-green)
 
-Industry Alignment: Follows NIST, CISA, and modern security models. Framework alignment (5 questions) is mandatory for all assessments.
+---
 
-Flexible Scoping: Complete up to 82 detailed questions. Pillars can be individually selected, with robust scoring logic.
+## 📖 Overview  
+The **Zero Trust Maturity Assessment Toolkit** is a **vendor-neutral, web-based solution** for evaluating Zero Trust maturity across multiple security domains.  
 
-Interactive Results: Radar and bar charts visualize your maturity and compare against industry benchmarks.
+It aligns with **NIST SP 800-207**, the **CISA Zero Trust Maturity Model**, and other industry best practices—offering **actionable insights, visual analytics, and a board-ready assessment report**.  
+All assessment data stays **local to your browser**, ensuring **privacy and data residency**.
 
-Gap Analysis: Instant heat-mapping of weaknesses and prioritized remediation recommendations.
+---
 
-Data Residency: All answers and results are processed in your browser—no cloud storage, no transmission.
+## ✨ Features  
 
-Export: Ready for exporting or inclusion in board presentations.
+- **Comprehensive Coverage**  
+  Assess across **10 pillars**:  
+  *Identity, Device, Application, Data, Network, Visibility, Security Operations, Automation, Third-Party Risk, and Framework Alignment*  
 
-Usage
-Open index-updated.html or (legacy) index.html in any modern web browser—no server required.
+- **Industry Alignment**  
+  Built around **NIST, CISA**, and modern security models.  
+  *Framework alignment (5 questions) is mandatory for every assessment.*  
 
-Optional: Adjust the included style.css for theming or accessibility preferences.
+- **Flexible Scoping**  
+  Answer up to **82 detailed questions**, or focus only on selected pillars.  
+  Robust **scoring logic** ensures accurate results.  
 
-Complete the company information and select relevant Zero Trust pillars to assess.
+- **Interactive Results**  
+  📊 Radar and bar charts visualize maturity and allow **industry benchmark comparison**.  
 
-Answer the questions, referencing examples, and implementation tips in the app UI.
+- **Gap Analysis**  
+  ⚠️ Instant heatmaps highlight weaknesses and provide **prioritized remediation**.  
 
-Review your weighted maturity score, radar/bar charts, and pillar-by-pillar gap analysis.
+- **Data Residency**  
+  🛡️ 100% client-side — **no cloud storage, no data transmission**.  
 
-Export or screenshot results as needed for sharing.
+- **Exportable Reports**  
+  📑 Easily include outputs in **executive or board presentations**.  
 
-Scoring & Logic
-Maturity Scale: Each question is scored on a 5-point scale (: Not Implemented, : Basic,
+---
 
-index.html
-Generated File
-Medium, : High, : Advanced).
+## 🚀 Usage  
 
-Pillar Weights: Assessment reflects the proportional risk focus of each pillar (e.g., Identity 20%, Data 18%, Device 15%, etc.).
+1. Open **`index-updated.html`** (preferred) or **`index.html`** in any modern browser.  
+   > ⚡ No server required.  
 
-Risk Levels: Outcome is classified as Critical (0-20), High (21-40), Medium (41-60), Low (61-80), Very Low (81-100).
+2. (Optional) Edit **`style.css`** to customize theme or accessibility.  
 
-Benchmarking: Compare your posture to industry averages drawn from current technology, financial, government, and sector datasets.
+3. Enter company information & choose relevant Zero Trust pillars.  
 
-Project Structure
-text
-index-updated.html    # Main web UI (all scoring, logic, and charts)
-index.html            # Legacy/stable UI version
-app.js                # All core assessment logic, data, scoring, and chart hooks
-style.css             # Extensive, accessible theme and responsive design
-README.md             # What you're reading now
-Zero-Trust-Maturity-Questionnaire-v1.1.xlsx # Example questionnaire basis (source)
-Requirements
-Any Chromium/Firefox/Safari-based browser, 2022 or newer
+4. Answer guided questions with examples and tips provided in the UI.  
 
-No dependencies, no server, no build step
+5. Review:  
+   - Weighted maturity score  
+   - Radar & bar charts  
+   - Pillar-by-pillar **gap analysis**  
+
+6. Export or screenshot results to share with stakeholders.  
+
+---
+
+## 📊 Scoring & Logic  
+
+- **Maturity Scale**  
+  Each question scored on a **5-point scale**:  
+  `Not Implemented → Basic → Medium → High → Advanced`  
+
+- **Pillar Weights**  
+  Reflects real-world risk distribution:  
+  - Identity: **20%**  
+  - Data: **18%**  
+  - Device: **15%**  
+  - Network: **15%**  
+  - Visibility: **10%**  
+  - Security Ops: **7%**  
+  - Automation: **5%**  
+  - Third-Party Risk: **5%**  
+  - Framework Alignment: **5%**  
+
+- **Risk Levels**  
+  - 🔴 Critical: `0–20`  
+  - 🟠 High: `21–40`  
+  - 🟡 Medium: `41–60`  
+  - 🟢 Low: `61–80`  
+  - ✅ Very Low: `81–100`  
+
+- **Benchmarking**  
+  Compare results against datasets from **technology, financial, government, and other sectors**.  
+
+---
+
+## 🗂️ Project Structure  
+
+```text
+index-updated.html    # Main web UI (logic, scoring, charts)
+index.html            # Legacy/stable version
+app.js                # Core assessment logic & chart hooks
+style.css             # Accessible theme & responsive design
+README.md             # Documentation
+Zero-Trust-Maturity-Questionnaire-v1.1.xlsx  # Example questionnaire source
