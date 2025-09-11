@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Trust Security Assessment</title>
+    <link rel="stylesheet" href="enhanced_style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Reset Button (appears on all pages except introduction) -->
+    <button id="global-reset-btn" class="global-reset-button hidden" title="Reset Assessment and Return to Start">
+        🔄 Reset Assessment
+    </button>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>🔐 Zero Trust Assessment</h1>
+            <div id="progress-info" class="progress-info" style="display: none;">
+                Comprehensive Security Maturity Evaluation
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Introduction Section -->
+        <section id="introduction-section" class="section">
+            <div class="intro-container">
+                <div class="intro-hero">
+                    <h2>Zero Trust Security Assessment</h2>
+                    <p class="intro-subtitle">Comprehensive Maturity Evaluation Based on Industry Standards</p>
+
+                    <div class="intro-badges">
+                        <span class="badge">NIST SP 800-207</span>
+                        <span class="badge">CISA Maturity Model</span>
+                        <span class="badge">Vendor Neutral</span>
+                        <span class="badge">82 Questions</span>
+                    </div>
+                </div>
+
+                <div class="intro-content">
+                    <div class="intro-section">
+                        <h3>What is this Assessment?</h3>
+                        <ul>
+                            <li>Comprehensive Zero Trust maturity evaluation across 10 critical security domains</li>
+                            <li>Based on NIST SP 800-207, CISA Zero Trust Maturity Model, and industry best practices</li>
+                            <li>Vendor-neutral approach works with any technology stack and security tools</li>
+                            <li>Provides actionable insights, gap analysis, and prioritized recommendations</li>
+                            <li>Designed for security architects, engineers, and leadership teams</li>
+                        </ul>
+                    </div>
+
+                    <div class="intro-section">
+                        <h3>What You're Going to Do:</h3>
+                        <ul>
+                            <li>Answer up to 82 detailed questions across 10 security pillars</li>
+                            <li><strong>Framework Alignment pillar (5 questions) is mandatory for completion</strong></li>
+                            <li>All other pillars are optional but recommended for comprehensive assessment</li>
+                            <li>Each question uses 5-point maturity scale: Not Implemented (0) to Advanced (100)</li>
+                            <li>Assessment takes 15-45 minutes depending on scope selected</li>
+                            <li>Implementation examples provided for each question</li>
+                            <li>Progress saved locally in your browser</li>
+                        </ul>
+                    </div>
+
+                    <div class="intro-section">
+                        <h3>How It's Calculated:</h3>
+                        <ul>
+                            <li>Each question scored 0-100 based on implementation maturity level</li>
+                            <li>Questions within each pillar averaged to determine pillar score</li>
+                            <li>Each pillar weighted by importance: Identity (20%), Data (18%), Device (15%), Network (15%), Visibility (12%), Application (12%), Security Operations (10%), Automation (8%), Third-Party Risk (5%), Framework (5%)</li>
+                            <li>Overall score calculated using weighted average of completed pillars only</li>
+                            <li>Maturity levels: Not Implemented (0-20), Basic (21-40), Medium (41-60), High (61-80), Advanced (81-100)</li>
+                            <li>Risk assessment: Critical Risk to Very Low Risk based on overall score</li>
+                        </ul>
+                    </div>
+
+                    <div class="intro-section privacy-section">
+                        <h3>🔒 Privacy Guarantee</h3>
+                        <p>All data is processed locally in your browser. No information is transmitted externally or stored on our servers. Your assessment data remains completely private and under your control.</p>
+                    </div>
+                </div>
+
+                <div class="intro-actions">
+                    <button id="get-started-btn" class="btn btn--primary btn--lg">Get Started</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company Information Section -->
+        <section id="company-info-section" class="section hidden">
+            <div class="company-info-container">
+                <div class="company-form-card">
+                    <h2>Company Information</h2>
+                    <p class="form-description">Help us provide more relevant insights and benchmarking</p>
+
+                    <form id="company-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="company-size" class="form-label">Company Size *</label>
+                                <select id="company-size" class="form-control" required>
+                                    <option value="">Select company size</option>
+                                    <option value="startup">Startup (1-50 employees)</option>
+                                    <option value="small">Small (51-200 employees)</option>
+                                    <option value="medium">Medium (201-1000 employees)</option>
+                                    <option value="large">Large (1001-5000 employees)</option>
+                                    <option value="enterprise">Enterprise (5000+ employees)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="industry" class="form-label">Industry *</label>
+                                <select id="industry" class="form-control" required>
+                                    <option value="">Select industry</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="Financial Services">Financial Services</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                    <option value="Manufacturing">Manufacturing</option>
+                                    <option value="Retail">Retail</option>
+                                    <option value="Government">Government</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Energy">Energy</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cloud-platform" class="form-label">Primary Cloud Platform</label>
+                            <select id="cloud-platform" class="form-control">
+                                <option value="">Select primary cloud platform</option>
+                                <option value="aws">Amazon Web Services (AWS)</option>
+                                <option value="azure">Microsoft Azure</option>
+                                <option value="gcp">Google Cloud Platform (GCP)</option>
+                                <option value="multi-cloud">Multi-cloud</option>
+                                <option value="hybrid">Hybrid Cloud</option>
+                                <option value="on-premises">Primarily On-premises</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </form>
+
+                    <div class="form-actions">
+                        <button id="back-to-intro" class="btn btn--secondary">← Back</button>
+                        <button id="continue-to-pillars" class="btn btn--primary">Continue to Pillar Selection →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pillar Selection Section -->
+        <section id="pillar-selection-section" class="section hidden">
+            <div class="pillar-selection-container">
+                <div class="pillar-selection-header">
+                    <h2>Select Security Pillars to Assess</h2>
+                    <p>Choose the Zero Trust pillars most relevant to your organization. Framework pillar is mandatory.</p>
+                </div>
+
+                <div class="pillar-grid" id="pillar-checkboxes">
+                    <!-- Dynamically populated pillar checkboxes -->
+                </div>
+
+                <div class="pillar-actions">
+                    <div class="action-buttons">
+                        <button id="back-to-info" class="btn btn--secondary">← Back to Company Info</button>
+                        <button id="select-all-recommended" class="btn btn--outline">Select All Recommended</button>
+                    </div>
+                    <button id="start-assessment" class="btn btn--primary btn--lg">Start Assessment →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment Section -->
+        <section id="assessment-section" class="section hidden">
+            <div class="assessment-layout">
+                <!-- Left Sidebar - Pillar Navigation -->
+                <div class="pillar-nav">
+                    <div class="pillar-nav-header">
+                        <h3>Assessment Progress</h3>
+                    </div>
+                    <div class="pillar-list" id="pillar-navigation">
+                        <!-- Dynamically populated pillar navigation -->
+                    </div>
+                </div>
+
+                <!-- Center Content - Questions -->
+                <div class="question-content">
+                    <div class="question-header">
+                        <h2 class="pillar-title" id="current-pillar-title">Pillar Title</h2>
+                        <div class="question-progress" id="question-progress">Question X of Y</div>
+                    </div>
+
+                    <div class="question-body">
+                        <div class="question-card" id="question-container">
+                            <h3 class="question-text" id="question-text">Question text will appear here</h3>
+                            <div class="question-description" id="question-description">Question description will appear here</div>
+                            <div class="question-options" id="question-options">
+                                <!-- Dynamically populated answer options -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-actions">
+                        <div class="nav-buttons">
+                            <button id="prev-question" class="btn btn--secondary">← Previous</button>
+                            <button id="next-question" class="btn btn--primary">Next →</button>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="skip-pillar" class="btn btn--outline">Skip Pillar</button>
+                            <button id="finish-assessment" class="btn btn--primary" style="display: none;">Finish Assessment</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar - Examples -->
+                <div class="examples-sidebar">
+                    <div class="examples-header">
+                        <h4>Implementation Examples</h4>
+                        <div class="category-tag" id="question-category">Category</div>
+                    </div>
+                    <div class="examples-content">
+                        <ul class="examples-list" id="examples-list">
+                            <!-- Dynamically populated examples -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="section hidden">
+            <div class="results-container">
+                <div class="overall-score" id="overall-score-card">
+                    <div class="score-display score-medium" id="overall-score-value">37.1</div>
+                    <div class="score-label">Overall Zero Trust Maturity Score</div>
+                    <div class="score-description" id="overall-score-description">Your organization shows <strong>Medium Risk</strong> with foundational Zero Trust capabilities in place but significant opportunities for improvement.</div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Maturity by Pillar</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="radar-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Industry Comparison</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="bar-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scores-table-card">
+                    <h3>Detailed Scores by Pillar</h3>
+                    <div class="table-wrapper">
+                        <table id="scores-table" class="scores-table">
+                            <thead>
+                                <tr>
+                                    <th>Pillar</th>
+                                    <th>Score</th>
+                                    <th>Weight</th>
+                                    <th>Weighted Score</th>
+                                    <th>Maturity Level</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamically populated scores -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="gap-analysis-card">
+                    <h3>Critical Gaps Identified</h3>
+                    <div id="gap-analysis">
+                        <!-- Dynamically populated gap analysis -->
+                    </div>
+                </div>
+
+                <div class="recommendations-card">
+                    <h3>Prioritized Recommendations</h3>
+                    <div id="recommendations">
+                        <!-- Dynamically populated recommendations -->
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button id="export-pdf" class="btn btn--primary">📄 Export PDF Report</button>
+                    <button id="export-json" class="btn btn--outline">💾 Export Data (JSON)</button>
+                    <button id="restart-assessment" class="btn btn--secondary">🔄 Start New Assessment</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="enhanced_app.js"></script>
+</body>
+</html>
